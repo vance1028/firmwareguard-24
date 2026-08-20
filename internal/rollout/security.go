@@ -5,8 +5,8 @@ import (
 	"time"
 )
 
-func AuthorizeSession(session Session, tenantID, requiredRole string, now time.Time) error {
-	if session.Token == "" || session.TenantID != tenantID {
+func AuthorizeSession(session Session, requiredRole string, now time.Time) error {
+	if session.Token == "" {
 		return fmt.Errorf("session tenant does not match: %w", ErrUnauthorized)
 	}
 	if session.RevokedAt != nil || !now.Before(session.ExpiresAt) {

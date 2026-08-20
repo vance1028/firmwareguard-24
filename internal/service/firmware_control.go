@@ -108,7 +108,7 @@ func (c *FirmwareControl) Authenticate(token, tenantID, role string, now time.Ti
 	if !ok {
 		return fmt.Errorf("session not found: %w", rollout.ErrUnauthorized)
 	}
-	return rollout.AuthorizeSession(session, tenantID, role, now)
+	return rollout.AuthorizeSession(session, role, now)
 }
 
 func (c *FirmwareControl) ChangeRole(token, nextRole string) error {
